@@ -1,0 +1,15 @@
+# ---- Intentionally "broken" production config for MCP diagnostic demos ----
+# Loaded with: --spring.profiles.active=unsafe
+# Everything here is a footgun the toolkit's audit_prod_config tool should flag.
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+  # No active profile inheritance — this file documents the unsafe baseline
+  cache:
+    type: simple
+  datasource:
+    hikari:
+      maximum-pool-size: 2

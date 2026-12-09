@@ -5,7 +5,7 @@ spring:
     url: jdbc:h2:mem:testdb_${random.uuid};DB_CLOSE_DELAY=-1;MODE=MySQL
     driver-class-name: org.h2.Driver
     username: sa
-    password:
+    password: test-secret-password
   sql:
     init:
       mode: always
@@ -20,13 +20,16 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,metrics,token-usage
+        include: "*"
   endpoint:
     health:
       show-details: always
+    env:
+      show-values: ALWAYS
 
 logging:
+  file:
+    path: target/test-logs/
+    name: ${logging.file.path}spring.log
   level:
     ai.toolkit.mcp: INFO
-  file:
-    name: /tmp/application-test.log

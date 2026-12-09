@@ -15,7 +15,8 @@ public class AnalyzeThreadDumpToolTest {
 
     @Test
     public void testAnalyzeThreadDumpBasic() {
-        AnalyzeThreadDumpTool.ThreadDumpAnalysis analysis = analyzeThreadDumpTool.analyzeThreadDump(null);
+        AnalyzeThreadDumpTool.ThreadDumpAnalysis analysis =
+                (AnalyzeThreadDumpTool.ThreadDumpAnalysis) analyzeThreadDumpTool.analyzeThreadDump("local", null, null, null);
 
         assertThat(analysis).isNotNull();
         assertThat(analysis.totalThreadCount).isGreaterThan(0);
@@ -27,7 +28,8 @@ public class AnalyzeThreadDumpToolTest {
 
     @Test
     public void testAnalyzeThreadDumpWithCustomThreshold() {
-        AnalyzeThreadDumpTool.ThreadDumpAnalysis analysis = analyzeThreadDumpTool.analyzeThreadDump(50L);
+        AnalyzeThreadDumpTool.ThreadDumpAnalysis analysis =
+                (AnalyzeThreadDumpTool.ThreadDumpAnalysis) analyzeThreadDumpTool.analyzeThreadDump("local", null, null, 50L);
 
         assertThat(analysis).isNotNull();
         assertThat(analysis.totalThreadCount).isGreaterThan(0);
@@ -37,11 +39,18 @@ public class AnalyzeThreadDumpToolTest {
 
     @Test
     public void testAnalyzeThreadDumpNoDeadlocks() {
-        AnalyzeThreadDumpTool.ThreadDumpAnalysis analysis = analyzeThreadDumpTool.analyzeThreadDump(100L);
+        AnalyzeThreadDumpTool.ThreadDumpAnalysis analysis =
+                (AnalyzeThreadDumpTool.ThreadDumpAnalysis) analyzeThreadDumpTool.analyzeThreadDump("local", null, null, 100L);
 
         // In a healthy test environment, there should be no deadlocks
         assertThat(analysis.deadlockedThreads).isEmpty();
     }
 
-}
+    @Test
+    public void testAnalyzeThreadDumpAutoDefaultsToLocalWithoutTarget() {
+        // No actuatorUrl and no configured target → auto falls back to local JVM
+        Object result = analyzeThreadDumpTool.analyzeThreadDump(null, null, null, null);
+        assertThat(result).isInstanceOf(AnalyzeThreadDumpTool.ThreadDumpAnalysis.class);
+    }
 
+}

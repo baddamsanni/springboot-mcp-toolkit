@@ -17,7 +17,7 @@
     <packaging>jar</packaging>
 
     <properties>
-        <java.version>21</java.version>
+        <java.version>17</java.version>
         <spring-ai.version>1.1.8</spring-ai.version>
     </properties>
 
@@ -89,12 +89,6 @@
             <artifactId>jackson-dataformat-yaml</artifactId>
         </dependency>
 
-        <!-- Plain Jackson 2 annotations to support tools.jackson which repackages it -->
-        <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
-            <artifactId>jackson-annotations</artifactId>
-            <version>2.18.0</version>
-        </dependency>
 
         <dependency>
             <groupId>org.springframework.boot</groupId>

@@ -1,0 +1,45 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: broken-shop
+  datasource:
+    url: jdbc:h2:mem:shop;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    # DEMO SECRET — the toolkit's scrubber must redact this before it reaches an LLM
+    password: Sup3rSecretDbP@ss!
+    hikari:
+      maximum-pool-size: 2
+      minimum-idle: 1
+  sql:
+    init:
+      mode: always
+  # --- Intentional production footguns for audit_prod_config ----------------
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+  # No spring.profiles.active — prod-specific config never applies
+  cache:
+    type: simple
+  # DEMO SECRETS — must be scrubbed by the toolkit before reaching the LLM
+  app:
+    jwt-secret: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.demo-secret-key-for-scrubber
+    api-key: bk_live_51H7xYzDemoKeyForScrubber
+
+management:
+  endpoints:
+    web:
+      # Footgun: exposes env, heapdump, threaddump, beans, loggers, shutdown...
+      exposure:
+        include: "*"
+  endpoint:
+    env:
+      show-values: ALWAYS
+    health:
+      show-details: always
+  health:
+    db:
+      enabled: true

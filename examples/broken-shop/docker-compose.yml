@@ -1,0 +1,11 @@
+services:
+  broken-shop:
+    build: .
+    container_name: broken-shop
+    ports:
+      - "8080:8080"
+    environment:
+      # Extra demo secrets — visible in /actuator/env, must be scrubbed by the toolkit
+      APP_JWT_SECRET: eyJhbGciOiJIUzI1NiJ9.docker-demo-jwt-secret
+      APP_API_KEY: bk_docker_demo_key_12345
+    restart: unless-stopped
