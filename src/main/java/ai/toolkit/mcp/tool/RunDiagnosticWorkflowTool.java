@@ -98,7 +98,8 @@ public class RunDiagnosticWorkflowTool {
 
         // Step 5: Check thread status
         report.findings.add("=== Step 5: Analyzing thread status ===");
-        AnalyzeThreadDumpTool.ThreadDumpAnalysis threadDump = analyzeThreadDumpTool.analyzeThreadDump(100L);
+        AnalyzeThreadDumpTool.ThreadDumpAnalysis threadDump =
+                (AnalyzeThreadDumpTool.ThreadDumpAnalysis) analyzeThreadDumpTool.analyzeThreadDump("local", null, null, 100L);
         report.findings.add(String.format("Thread pool: %s", threadDump.threadPoolStatus));
         if (!threadDump.deadlockedThreads.isEmpty()) {
             report.findings.add("CRITICAL: Deadlocked threads detected!");
